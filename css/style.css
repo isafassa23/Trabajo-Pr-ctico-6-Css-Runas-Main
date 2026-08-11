@@ -1,0 +1,381 @@
+/* =========================================
+   Variables de Paleta - Casa Cannith
+   ========================================= */
+:root {
+    --bg-pergamino: #c4b7a6;      
+    --bg-tarjeta: #d6ccbf;        
+    --bg-panel: #cdc1b2;          
+    --bg-oscuro: #b5a695;
+    --texto-tinta: #4a443e;       
+    --borde-tinta: #7a6e62;       
+    --borde-claro: #8c8074;       
+    --sombra-suave: rgba(122, 110, 98, 0.3);
+    --sombra-media: rgba(74, 68, 62, 0.4);
+    --sombra-fuerte: rgba(40, 35, 30, 0.6);
+    
+    --fuente-titulos: 'Georgia', 'Times New Roman', serif;
+    --fuente-texto: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --fuente-tecnica: 'Courier New', Courier, monospace;
+}
+
+/* =========================================
+   Reset y Base Interactiva
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-pergamino);
+    /* Textura de plano técnico interactivo */
+    background-image: 
+        linear-gradient(rgba(122, 110, 98, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 110, 98, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--texto-tinta);
+    font-family: var(--fuente-texto);
+    padding: 40px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scrollbar temática para mayor interactividad */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-pergamino);
+    border-left: 1px solid var(--borde-tinta);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--borde-tinta);
+    border: 2px solid var(--bg-pergamino);
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--texto-tinta);
+}
+
+/* =========================================
+   Encabezado Ornamental
+   ========================================= */
+.header-cannith {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-tarjeta) 0%, var(--bg-panel) 100%);
+    border: 2px solid var(--borde-tinta);
+    outline: 4px double var(--borde-tinta);
+    outline-offset: -8px;
+    padding: 25px 50px;
+    margin-bottom: 70px;
+    font-family: var(--fuente-titulos);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    box-shadow: 0 10px 20px var(--sombra-media);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.4), -1px -1px 0px rgba(0,0,0,0.1);
+}
+
+.header-cannith h1 {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+/* =========================================
+   Marcos Interactivos (Wrappers)
+   ========================================= */
+.tarjeta-wrapper {
+    position: relative;
+    background-color: var(--bg-tarjeta);
+    border: 1px solid var(--borde-tinta);
+    margin-bottom: 80px;
+    padding: 20px;
+    box-shadow: 5px 8px 15px var(--sombra-suave);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+/* Borde interior ornamental */
+.tarjeta-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px dashed var(--borde-claro);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tarjeta-wrapper:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 8px 15px 25px var(--sombra-media);
+}
+
+/* Esquinas de remache interactivo */
+.esquina {
+    position: absolute;
+    width: 20px; height: 20px;
+    background-color: var(--borde-tinta);
+    border-radius: 50%;
+    z-index: 5;
+    transition: all 0.3s ease;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3), 2px 2px 5px rgba(255,255,255,0.5);
+}
+.esquina-tl { top: -10px; left: -10px; }
+.esquina-tr { top: -10px; right: -10px; }
+.esquina-bl { bottom: -10px; left: -10px; }
+.esquina-br { bottom: -10px; right: -10px; }
+
+.tarjeta-wrapper:hover .esquina {
+    transform: scale(1.3);
+    background-color: var(--texto-tinta);
+}
+
+/* Estilo global de imágenes para asegurar redimensión prolija */
+.panel-practico img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border: 3px solid var(--borde-tinta);
+    border-radius: 4px;
+    box-shadow: 3px 3px 8px var(--sombra-suave);
+    transition: transform 0.3s ease;
+}
+.panel-practico img:hover {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   Textura Textual (Código Arcano oculto)
+   ========================================= */
+.panel-teorico {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(122, 110, 98, 0.4);
+    font-family: var(--fuente-tecnica);
+    font-size: 1.5rem;
+    line-height: 0.8;
+    text-transform: uppercase;
+    text-align: justify;
+    word-break: break-all;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, transparent 80%);
+    z-index: 2;
+}
+
+.panel-teorico * {
+    display: inline;
+    margin: 0; padding: 0;
+    list-style: none;
+}
+
+/* =========================================
+   Parte I: Position (Arquitectura 3D)
+   ========================================= */
+.tarjeta-position {
+    position: relative; 
+    min-height: 450px;
+    background-color: var(--bg-tarjeta);
+    overflow: hidden;
+}
+
+.tarjeta-position .panel-teorico {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.6;
+}
+
+.tarjeta-position .panel-practico {
+    position: absolute;
+    top: 50px; right: 50px;
+    width: 350px;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--borde-tinta);
+    padding: 30px;
+    z-index: 10;
+    box-shadow: -10px 10px 20px var(--sombra-media);
+    backdrop-filter: blur(5px);
+    transition: right 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tarjeta-position:hover .panel-practico {
+    right: 60px; /* Efecto de paralaje sutil */
+    box-shadow: -15px 15px 25px var(--sombra-fuerte);
+}
+
+@keyframes girar { 100% { transform: rotate(360deg); } }
+
+.insignia-superpuesta {
+    position: absolute;
+    top: -30px; left: -30px;
+    background: var(--bg-oscuro);
+    border: 3px solid var(--texto-tinta);
+    color: var(--texto-tinta);
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    box-shadow: 4px 4px 10px var(--sombra-media);
+    z-index: 20;
+    cursor: help;
+}
+.insignia-superpuesta::after { content: '⚙'; transition: color 0.3s; }
+.insignia-superpuesta:hover::after { animation: girar 3s linear infinite; color: #fff; }
+
+/* =========================================
+   Parte II: Flexbox (Distribución Dinámica)
+   ========================================= */
+.tarjeta-flexbox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    gap: 20px;
+    position: relative;
+    z-index: 3;
+}
+
+.tarjeta-flexbox .panel-teorico {
+    flex: 1;
+    max-height: 300px;
+}
+
+.tarjeta-flexbox .panel-practico {
+    flex: 1.5;
+    display: flex;
+    flex-direction: row; 
+    align-items: stretch;
+    background-color: var(--bg-panel);
+    border: 2px solid var(--borde-tinta);
+    padding: 20px;
+    gap: 25px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+
+.tarjeta-flexbox img {
+    flex: 0 0 150px;
+    height: 150px;
+    border-radius: 50%; /* Foto de perfil redonda */
+}
+
+.tarjeta-flexbox .contenido-datos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.tarjeta-flexbox .dato-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted var(--borde-tinta);
+    padding-bottom: 5px;
+}
+
+/* =========================================
+   Parte III: Grid (El Plano Complejo)
+   ========================================= */
+.tarjeta-grid-container {
+    position: relative;
+    padding: 30px;
+    z-index: 3;
+}
+
+.tarjeta-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+}
+
+.tarjeta-grid .panel-teorico {
+    grid-column: 1 / -1; /* Ocupa todo el fondo */
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.4;
+    z-index: -1;
+}
+
+.tarjeta-grid .panel-practico {
+    grid-column: 2; /* Se sitúa a la derecha, dejando respirar la textura */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto 200px auto;
+    grid-template-areas: 
+        "titulo titulo titulo"
+        "imagen descripcion estadisticas"
+        "habilidades informacion informacion";
+    gap: 20px; 
+    background-color: var(--bg-panel);
+    border: 3px double var(--borde-tinta);
+    padding: 25px;
+    box-shadow: 5px 5px 15px var(--sombra-media);
+}
+
+.grid-area-titulo { 
+    grid-area: titulo; 
+    text-align: center; 
+    border-bottom: 2px solid var(--borde-tinta); 
+    padding-bottom: 15px; 
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.grid-area-imagen { 
+    grid-area: imagen; 
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-oscuro);
+    padding: 10px;
+}
+.grid-area-imagen img {
+    width: 100%; height: 100%;
+    border-radius: 0; /* Imagen cuadrada/técnica */
+}
+
+.grid-area-desc { 
+    grid-area: descripcion; 
+    font-size: 0.95rem;
+    padding: 10px;
+    background: rgba(255,255,255,0.1);
+}
+
+.grid-area-stats { 
+    grid-area: estadisticas; 
+    background-color: var(--texto-tinta); 
+    color: var(--bg-tarjeta);
+    padding: 15px;
+    font-family: var(--fuente-tecnica);
+    display: grid;
+    align-content: center;
+    gap: 10px;
+}
+
+.grid-area-hab, .grid-area-info {
+    padding: 15px;
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde-tinta);
+}
+.grid-area-hab { grid-area: habilidades; }
+.grid-area-info { grid-area: informacion; }
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer-digital {
+    text-align: center;
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 3px double var(--borde-tinta);
+    font-family: var(--fuente-titulos);
+    color: var(--texto-tinta);
+}
+.footer-digital::before {
+    content: '⚜';
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
